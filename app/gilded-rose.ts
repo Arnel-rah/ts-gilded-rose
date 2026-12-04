@@ -1,5 +1,6 @@
 const AGED_BRIE_ITEM_NAME = 'Aged Brie';
 const BACKSTAGE_PASS_ITEM_NAME = 'Backstage passes to a TAFKAL80ETC concert';
+const CONJURED_ITEM_PREFIX = 'Conjured ';
 const SULFURAS_ITEM_NAME = 'Sulfuras, Hand of Ragnaros';
 
 const MIN_QUALITY = 0;
@@ -55,7 +56,7 @@ export class GildedRose {
       case SULFURAS_ITEM_NAME:
         break;
       default:
-        this.decreaseQuality(item);
+        this.decreaseQualityForItem(item);
     }
   }
 
@@ -90,8 +91,15 @@ export class GildedRose {
         case SULFURAS_ITEM_NAME:
           break;
         default:
-          this.decreaseQuality(item);
+          this.decreaseQualityForItem(item);
       }
+    }
+  }
+
+  private decreaseQualityForItem(item: Item): void {
+    this.decreaseQuality(item);
+    if (item.name.startsWith(CONJURED_ITEM_PREFIX)) {
+      this.decreaseQuality(item);
     }
   }
 
