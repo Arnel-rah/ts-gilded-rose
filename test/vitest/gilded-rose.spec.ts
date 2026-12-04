@@ -100,12 +100,28 @@ describe('Gilded Rose characterization', () => {
       expectedQuality: 80,
     },
     {
-      description: 'unrecognized items follow ordinary item behavior',
+      description: 'Conjured items lose two quality before the sell date',
       name: 'Conjured Mana Cake',
       sellIn: 3,
       quality: 6,
       expectedSellIn: 2,
-      expectedQuality: 5,
+      expectedQuality: 4,
+    },
+    {
+      description: 'Conjured items lose four quality after the sell date',
+      name: 'Conjured Mana Cake',
+      sellIn: 0,
+      quality: 6,
+      expectedSellIn: -1,
+      expectedQuality: 2,
+    },
+    {
+      description: 'Conjured quality never drops below zero',
+      name: 'Conjured Mana Cake',
+      sellIn: 3,
+      quality: 1,
+      expectedSellIn: 2,
+      expectedQuality: 0,
     },
   ])('$description', ({ name, sellIn, quality, expectedSellIn, expectedQuality }) => {
     const item = new Item(name, sellIn, quality);
