@@ -45,12 +45,17 @@ export class GildedRose {
   }
 
   private updateQualityBeforeSellDate(item: Item): void {
-    if (item.name == AGED_BRIE_ITEM_NAME) {
-      this.increaseQuality(item);
-    } else if (item.name == BACKSTAGE_PASS_ITEM_NAME) {
-      this.updateBackstagePassQuality(item);
-    } else if (item.name != SULFURAS_ITEM_NAME) {
-      this.decreaseQuality(item);
+    switch (item.name) {
+      case AGED_BRIE_ITEM_NAME:
+        this.increaseQuality(item);
+        break;
+      case BACKSTAGE_PASS_ITEM_NAME:
+        this.updateBackstagePassQuality(item);
+        break;
+      case SULFURAS_ITEM_NAME:
+        break;
+      default:
+        this.decreaseQuality(item);
     }
   }
 
@@ -65,19 +70,27 @@ export class GildedRose {
   }
 
   private decreaseSellIn(item: Item): void {
-    if (item.name != SULFURAS_ITEM_NAME) {
-      item.sellIn = item.sellIn - SELL_IN_DECREASE;
+    switch (item.name) {
+      case SULFURAS_ITEM_NAME:
+        break;
+      default:
+        item.sellIn = item.sellIn - SELL_IN_DECREASE;
     }
   }
 
   private updateQualityAfterSellDate(item: Item): void {
     if (item.sellIn < SELL_DATE_PASSED_THRESHOLD) {
-      if (item.name == AGED_BRIE_ITEM_NAME) {
-        this.increaseQuality(item);
-      } else if (item.name == BACKSTAGE_PASS_ITEM_NAME) {
-        item.quality = item.quality - item.quality;
-      } else if (item.name != SULFURAS_ITEM_NAME) {
-        this.decreaseQuality(item);
+      switch (item.name) {
+        case AGED_BRIE_ITEM_NAME:
+          this.increaseQuality(item);
+          break;
+        case BACKSTAGE_PASS_ITEM_NAME:
+          item.quality = item.quality - item.quality;
+          break;
+        case SULFURAS_ITEM_NAME:
+          break;
+        default:
+          this.decreaseQuality(item);
       }
     }
   }
